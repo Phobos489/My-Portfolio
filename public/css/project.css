@@ -493,3 +493,232 @@
 .animate-right.active {
   animation: slideInRight 1s ease-out forwards;
 }
+
+/* ==================== RESPONSIVE: TABLET & MOBILE ====================
+   Aturan di bawah hanya aktif di layar <= 1199px. Desktop (>= 1200px) tidak diubah. */
+
+/* ---------- <= 1199px : laptop kecil & tablet landscape ---------- */
+@media (max-width: 1199.98px) {
+  #project {
+    margin-left: 60px;
+    margin-right: 60px;
+  }
+
+  .project-image img {
+    width: 440px;
+    height: 440px;
+    margin-right: 0;
+  }
+
+  .project-content {
+    margin-right: 40px;
+  }
+}
+
+/* ---------- <= 991px : tablet portrait & HP ---------- */
+@media (max-width: 991.98px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  /* Navbar: tidak melebar keluar layar, tetap terbaca saat konten lewat di bawahnya */
+  .navbar {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    padding: 8px 16px;
+    background-color: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .navbar > .container-fluid {
+    padding: 0;
+  }
+
+  /* Tombol ini mengarah ke #navbarNav yang tidak ada di halaman Projects (tidak berfungsi) */
+  .navbar .navbar-toggler {
+    display: none;
+  }
+
+  /* ----- Intro "My Project" ----- */
+  #project {
+    margin-left: 24px;
+    margin-right: 24px;
+    padding-top: 96px !important;
+  }
+
+  #project .container.d-flex {
+    flex-direction: column;
+  }
+
+  .project-content {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .project-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .project-text {
+    margin-top: 24px;
+    text-align: left;
+  }
+
+  .project-image.me-5 {
+    width: 100%;
+    margin: 32px 0 0 !important;
+    display: flex;
+    justify-content: center;
+  }
+
+  .project-image img {
+    width: min(100%, 420px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+  }
+
+  /* ----- Highlight & Projects ----- */
+  #highlight .container,
+  #list .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  #list {
+    margin-top: 0;
+  }
+
+  .highlight-title,
+  .list-title {
+    font-size: 2rem;
+    margin-bottom: 28px;
+  }
+
+  /* Garis ganda: tidak lagi keluar container (sebelumnya margin negatif) */
+  .highlight-line,
+  .list-line {
+    margin: 5px 0;
+  }
+
+  .highlight-line2,
+  .list-line2 {
+    margin: 0 0 0 30px;
+  }
+
+  .highlight-wrapper,
+  .list-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .list-wrapper + .list-wrapper {
+    margin-top: 40px;
+  }
+
+  /* Screenshot DevChat: collage bermargin negatif -> grid 2 kolom */
+  .highlight-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .highlight-image {
+    margin: 0;
+  }
+
+  .highlight-image:nth-child(even) {
+    margin-top: 24px;
+  }
+
+  .highlight-img,
+  .highlight-img2,
+  .highlight-img3,
+  .highlight-img4 {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 145 / 230;
+    margin: 0;
+    object-fit: cover;
+  }
+
+  .highlight-text {
+    margin: 0;
+  }
+
+  .highlight-subtitle {
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+  }
+
+  /* Gambar selalu di atas teks, baik di baris 1 maupun baris 2 */
+  .list-wrapper .list-images {
+    order: -1;
+    width: 100%;
+  }
+
+  .list-image {
+    margin-top: 0;
+  }
+
+  .list-img,
+  .list2-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 520 / 280;
+    object-fit: cover;
+  }
+
+  .list-text,
+  .list-text-left {
+    margin: 0;
+    text-align: left;
+  }
+
+  .list-subtitle,
+  .list-text-left .list-subtitle {
+    font-size: 1.5rem;
+    margin: 0 0 12px;
+  }
+
+  .highlight-description,
+  .list-description,
+  .list-text-left .list-description {
+    text-align: left;
+  }
+
+  /* Tag teknologi: margin bawah 40px membuat celah besar saat tag turun baris */
+  .btn-secondary {
+    margin-bottom: 8px;
+    padding: 6px 12px;
+  }
+
+  .highlight-text > div:not([class]),
+  .list-text > div:not([class]),
+  .list-text-left > div:not([class]) {
+    margin-bottom: 16px;
+  }
+
+  .btn-outline-secondary {
+    padding: 8px 18px;
+  }
+}
+
+/* ---------- HP landscape (layar pendek) ---------- */
+@media (max-width: 991.98px) and (max-height: 520px) and (orientation: landscape) {
+  #project {
+    padding-top: 84px !important;
+  }
+
+  .project-image img {
+    width: min(100%, 300px);
+  }
+}

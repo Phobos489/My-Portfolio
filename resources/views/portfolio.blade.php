@@ -16,7 +16,7 @@
 <body>
 <!-- <div id="dotBackground"></div> -->
 <!-- https://www.canva.com/design/DAGfhqPFqTY/vQNjzjGBByTuKde6AaMnHA/edit -->
-<video id="videoBackground" autoplay muted>
+<video id="videoBackground" autoplay muted playsinline>
   <source src="{{ asset('assets/fbk.mp4') }}" type="video/mp4">
   Your browser does not support the video tag.
 </video>

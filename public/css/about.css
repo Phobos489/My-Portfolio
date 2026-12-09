@@ -395,3 +395,60 @@ body {
 
 .animate-left.active { animation: slideInLeft 1s ease-out forwards; }
 .animate-right.active { animation: slideInRight 1s ease-out forwards; }
+
+/* ==================== RESPONSIVE: TABLET & MOBILE ====================
+   Aturan di bawah hanya aktif di layar <= 1199px. Desktop (>= 1200px) tidak diubah. */
+
+/* ---------- 901px - 1199px : tablet landscape / laptop kecil ---------- */
+/* Foto lebih kecil & margin samping lebih tipis supaya kolom teks tidak terlalu sempit */
+@media (min-width: 901px) and (max-width: 1199.98px) {
+    :root {
+        --about-photo-size: min(420px, 36vw);
+    }
+
+    .about-page-shell {
+        margin: 0 clamp(24px, 5vw, 60px);
+    }
+}
+
+/* ---------- <= 991px : tablet portrait & HP ---------- */
+@media (max-width: 991.98px) {
+    /* Navbar: tidak melebar keluar layar (margin 30px + width 96% sebelumnya meluap) */
+    .navbar {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        min-height: 0;
+        padding: 8px 16px;
+        background-color: rgba(255, 255, 255, 0.9);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
+
+    .navbar > .container-fluid {
+        padding: 0;
+    }
+}
+
+/* ---------- <= 576px : HP ---------- */
+@media (max-width: 576px) {
+    .about-page-title {
+        font-size: clamp(2.2rem, 11vw, 3rem);
+    }
+
+    .resume-entry h3,
+    .achievement-entry h3 {
+        overflow-wrap: break-word;
+    }
+}
+
+/* ---------- HP landscape (layar pendek) ---------- */
+@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+    .about-page-shell {
+        padding-top: 84px;
+    }
+
+    .about-photo-frame {
+        width: min(300px, 100%);
+    }
+}

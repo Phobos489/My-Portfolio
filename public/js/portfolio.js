@@ -1,4 +1,11 @@
 // ==================== HALAMAN UTAMA ====================
+// Layar kompak (tablet portrait & HP): section ditumpuk vertikal dan bisa lebih tinggi dari layar,
+// jadi ambang 50% tidak akan pernah tercapai. Pakai ambang lebih kecil agar animasi tetap terpicu.
+function isCompactLayout() {
+  return window.matchMedia('(max-width: 991.98px)').matches;
+}
+const IO_THRESHOLD = isCompactLayout() ? 0.15 : 0.5;
+
 // 1. Reset scroll position before page refresh
 window.onbeforeunload = function () {
   window.scrollTo(0, 0);
@@ -20,6 +27,9 @@ const scrollButton = document.getElementById('scrollButton');
 
 // Fungsi untuk menampilkan atau menyembunyikan tombol
 function toggleScrollButton() {
+  const navbar = document.querySelector('.navbar');
+  if (navbar) navbar.classList.toggle('navbar-scrolled', window.scrollY > 20);
+
   if (window.scrollY > 200) { // Jika scroll lebih dari 200px
     scrollButton.classList.add('visible'); // Tampilkan tombol
   } else {
@@ -273,7 +283,7 @@ if (heroSection) {
         }
       });
     },
-    { threshold: 0.5 } // Trigger saat 50% elemen terlihat
+    { threshold: IO_THRESHOLD } // Trigger saat 50% elemen terlihat
   );
 
   observer.observe(heroSection);
@@ -372,7 +382,7 @@ if (aboutSection) {
         }
       });
     },
-    { threshold: 0.5 } // Trigger when 50% of the element is visible
+    { threshold: IO_THRESHOLD } // Trigger when 50% of the element is visible
   );
 
   observer.observe(aboutSection);
@@ -452,7 +462,7 @@ if (projectSection) {
         }
       });
     },
-    { threshold: 0.5 } // Trigger when 50% of the element is visible
+    { threshold: IO_THRESHOLD } // Trigger when 50% of the element is visible
   );
 
   observer.observe(projectSection);
@@ -539,12 +549,18 @@ function animateContactIcons() {
 }
 
 // Intersection Observer untuk Contact Section
+let contactTextShown = false;
 const contactSection = document.getElementById('contact');
 if (contactSection) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          // Di layar kompak halaman bisa di-scroll sentuh, jadi teks Contact juga dimunculkan (sekali)
+          if (isCompactLayout() && !contactTextShown) {
+            contactTextShown = true;
+            animateContactSection();
+          }
           // Memicu animasi ikon setiap kali masuk ke viewport
           animateContactIcons();
         } else {
@@ -554,7 +570,7 @@ if (contactSection) {
         }
       });
     },
-    { threshold: 0.5 } // Trigger saat 50% elemen terlihat
+    { threshold: IO_THRESHOLD } // Trigger saat 50% elemen terlihat
   );
 
   observer.observe(contactSection);

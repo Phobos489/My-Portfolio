@@ -1169,3 +1169,369 @@ a.social {
     margin-bottom: 20px;
   }
 }
+
+/* ==================== RESPONSIVE: TABLET & MOBILE ====================
+   Semua aturan di bawah ini hanya aktif di layar <= 1199px.
+   Tampilan desktop (>= 1200px) tidak diubah. */
+
+/* ---------- <= 1199px : laptop kecil & tablet landscape ---------- */
+@media (max-width: 1199.98px) {
+  #hero,
+  #about,
+  #contact {
+    margin-left: 80px;
+    margin-right: 80px;
+  }
+
+  /* Garis judul "My Project" dipusatkan relatif terhadap judulnya */
+  .project-line {
+    margin: 5px 0 5px calc(50% - 57px);
+  }
+
+  .project-line2 {
+    margin: 0 0 0 calc(50% - 17px);
+  }
+}
+
+/* ---------- 992px - 1199px : collage Project tidak meluap keluar container ---------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .project-images {
+    width: 80%;
+    left: 12%;
+  }
+}
+
+/* ---------- <= 991px : tablet portrait & HP ---------- */
+@media (max-width: 991.98px) {
+  /* Izinkan scroll sentuh (di desktop halaman dinavigasi lewat menu) */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-y: auto;
+  }
+
+  section {
+    min-height: 100vh;
+    min-height: 100svh; /* menghindari lompatan akibat address bar browser HP */
+  }
+
+  /* ----- Navbar: ikon menu langsung terlihat (tanpa tombol toggler Bootstrap) ----- */
+  .navbar {
+    margin-left: 0;
+    width: 100%;
+    padding: 8px 16px;
+    transition: background-color 0.3s ease;
+  }
+
+  .navbar > .container-fluid {
+    flex-wrap: nowrap;
+    padding: 0;
+  }
+
+  .navbar .navbar-toggler {
+    display: none;
+  }
+
+  .navbar .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+    flex-grow: 0;
+  }
+
+  .navbar.navbar-scrolled {
+    background-color: rgba(224, 224, 224, 0.88);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  #menuIcon {
+    padding: 12px; /* area sentuh >= 44px */
+    font-size: 1.4rem;
+  }
+
+  #closeIcon {
+    top: 8px;
+    right: 16px;
+    padding: 12px;
+  }
+
+  .mobile-menu ul li a {
+    display: inline-block;
+    padding: 8px 12px;
+  }
+
+  .scroll-button {
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    right: 20px;
+    width: 46px;
+    height: 46px;
+  }
+
+  /* ----- Susunan vertikal untuk Hero, About, Contact ----- */
+  .container.d-flex {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #hero,
+  #about,
+  #contact {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  #hero {
+    padding: 96px 0 56px;
+  }
+
+  .vertical-line-hero {
+    display: none;
+  }
+
+  .hero-content,
+  .about-content,
+  .contact-content {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .hero-title,
+  .about-title,
+  .contact-title,
+  .project-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .hero-title {
+    margin-bottom: 0;
+  }
+
+  /* Teks rata kiri supaya tidak ada celah lebar antar kata di layar sempit */
+  .hero-description,
+  .text,
+  .contact-text,
+  .social-text,
+  .project-description {
+    text-align: left;
+  }
+
+  .hero-description {
+    margin-top: 20px;
+    margin-bottom: 16px;
+  }
+
+  .hero-content button.btn-secondary,
+  .hero-content button.btn-outline-secondary {
+    margin-bottom: 6px;
+  }
+
+  .btn-secondary,
+  .btn-outline-secondary {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+
+  .hero-image.ms-5 {
+    margin: 28px 0 0 !important;
+    max-width: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-profile-img {
+    width: min(50vw, 200px);
+    height: auto;
+    aspect-ratio: 3 / 5;
+  }
+
+  /* About */
+  #about .container {
+    text-align: left;
+  }
+
+  .about-image.me-5 {
+    margin: 0 0 28px !important;
+  }
+
+  .about-image img {
+    width: min(78vw, 320px);
+    height: min(78vw, 320px);
+  }
+
+  .about-content {
+    margin-left: 0;
+  }
+
+  /* Project (collage gambar jadi grid) */
+  #project {
+    padding: 72px 0 56px;
+  }
+
+  #project .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .project-title-container {
+    margin-bottom: 28px;
+  }
+
+  .project-content-wrapper {
+    height: auto;
+  }
+
+  .project-images {
+    left: 0;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+    padding: 6px 6px 0;
+  }
+
+  .project-image {
+    position: relative;
+    transform: none;
+    margin: 0;
+  }
+
+  .project-image:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .project-images .project-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .project-images .dukcapil-img {
+    aspect-ratio: 700 / 355;
+    transform: rotate(-1deg);
+  }
+
+  .project-images .devchat-img {
+    aspect-ratio: 240 / 430;
+    transform: rotate(-2deg);
+  }
+
+  .project-images .student-img {
+    aspect-ratio: 235 / 420;
+    transform: rotate(2deg);
+  }
+
+  .project-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    margin-top: 28px;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  /* Contact */
+  .contact-content.me-5 {
+    flex: none;
+    margin: 0 0 32px !important;
+  }
+
+  .contact-text {
+    margin-top: 20px;
+    margin-bottom: 24px;
+  }
+
+  .social-text {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-image img {
+    width: min(78vw, 320px);
+    height: min(78vw, 320px);
+  }
+
+  .wrapper {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .social {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* ---------- <= 575px : HP ---------- */
+@media (max-width: 575.98px) {
+  #hero,
+  #about,
+  #contact {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .hero-profession {
+    font-size: 1rem;
+  }
+
+  .project-images {
+    gap: 14px 10px;
+  }
+}
+
+/* ---------- HP landscape (layar pendek): dua kolom agar tidak terlalu panjang ---------- */
+@media (max-width: 991.98px) and (max-height: 520px) and (orientation: landscape) {
+  #hero {
+    padding: 72px 0 32px;
+  }
+
+  #hero .container.d-flex,
+  #about .container.d-flex,
+  #contact .container.d-flex {
+    flex-direction: row;
+    gap: 28px;
+  }
+
+  .hero-content,
+  .about-content,
+  .contact-content,
+  .contact-content.me-5 {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .hero-image.ms-5 {
+    margin: 0 !important;
+  }
+
+  .hero-profile-img {
+    width: min(26vw, 170px);
+  }
+
+  .about-image.me-5,
+  .contact-content.me-5 {
+    margin: 0 !important;
+  }
+
+  .about-image img,
+  .contact-image img {
+    width: min(34vh, 220px);
+    height: min(34vh, 220px);
+  }
+
+  .mobile-menu ul li.menu-text {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .mobile-menu ul li {
+    margin-bottom: 4px;
+  }
+}

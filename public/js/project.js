@@ -32,7 +32,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // Buat Intersection Observer
   const observer = new IntersectionObserver(animateOnScroll, {
     root: null, // Gunakan viewport sebagai root
-    threshold: 0.5, // Trigger saat 50% elemen terlihat
+    // Di layar kompak (HP/tablet portrait) cukup 20% agar elemen tinggi tetap terpicu
+    threshold: window.matchMedia('(max-width: 991.98px)').matches ? 0.2 : 0.5, // Trigger saat elemen terlihat
   });
 
   // Daftarkan elemen yang ingin diamati
