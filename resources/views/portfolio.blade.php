@@ -148,10 +148,10 @@
             <a class="social animate-icon" id="whatsappIcon" href="https://wa.me/6285158110489" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
               <span class="whatsapp"></span>
             </a>
-            <a class="social animate-icon" id="instagramIcon" href="https://www.instagram.com/phobos489" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a class="social animate-icon" id="instagramIcon" href="https://instagram.com/phobos489" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <span class="instagram"></span>
             </a>
-            <a class="social animate-icon" id="facebookIcon" href="https://web.facebook.com/rioo489" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <a class="social animate-icon" id="facebookIcon" href="https://facebook.com/rioo489" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <span class="facebook"></span>
             </a>
             <a class="social animate-icon" id="xIcon" href="https://x.com/phobos489" target="_blank" rel="noopener noreferrer" aria-label="X">
